@@ -297,6 +297,8 @@ abstract contract FHERC20Upgradeable is Initializable, IFHERC20, ContextUpgradea
     // =========================================================================
 
     function requestDiscloseEncryptedAmount(euint64 encryptedAmount) public virtual {
+        if (!FHE.isInitialized(encryptedAmount))
+            revert FHERC20ZeroBalance(msg.sender);
         if (!FHE.isAllowed(encryptedAmount, msg.sender))
             revert FHERC20UnauthorizedUseOfEncryptedAmount(encryptedAmount, msg.sender);
 

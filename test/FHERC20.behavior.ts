@@ -650,6 +650,14 @@ export function shouldBehaveLikeFHERC20(setupFixture: SetupFixtureFn, deployWith
   });
 
   describe("disclose", function () {
+    it("should reject an uninitialized amount before requesting disclosure", async function () {
+      const { token, bob } = await setupFixture();
+
+      await expect(token.connect(bob).requestDiscloseEncryptedAmount(ethers.ZeroHash))
+        .to.be.revertedWithCustomError(token, "FHERC20ZeroBalance")
+        .withArgs(bob.address);
+    });
+
     it("should emit AmountDiscloseRequested on requestDiscloseEncryptedAmount", async function () {
       const { token, bob } = await setupFixture();
 
